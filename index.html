@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnat It</title>
+<meta name="claude:search" content="Carnat It converts Carnatic ragams and varisai exercises into Western note names for any chosen Sa. It has a microphone tuner, a varisai practice player with audio playback and a drone, and settings for tempo, A4 pitch and sharps or flats. Warm saffron and indigo look. Similar to a swara converter or raga scale tool.">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--tx:#2a2118;--mut:#7a6a58;--ac:#c8641b;--ac2:#3b2f7a;--bd:#e8dccb;--on:#fde3c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#231d17;--tx:#f3e9dc;--mut:#a8977f;--ac:#f0894a;--ac2:#a79bf0;--bd:#3a3026;--on:#4a2f18}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#231d17;--tx:#f3e9dc;--mut:#a8977f;--ac:#f0894a;--ac2:#a79bf0;--bd:#3a3026;--on:#4a2f18}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{margin:0;font-size:28px;color:var(--ac)}h1 small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+h2{font-size:15px;margin:0 0 8px;color:var(--ac2);text-transform:uppercase;letter-spacing:.05em}
+nav{display:flex;gap:6px;margin:14px 0}
+nav button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:3px;flex:1;min-width:130px}
+select,input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.btn{padding:9px 14px;border-radius:10px;border:0;background:var(--ac2);color:#fff;font:inherit;cursor:pointer}
+.btn.alt{background:var(--bd);color:var(--tx)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ch{min-width:46px;text-align:center;border:1px solid var(--bd);border-radius:10px;padding:5px 6px;background:var(--bg);transition:.1s}
+.ch b{display:block;font-size:15px}.ch span{font-size:13px;color:var(--mut)}
+.ch.on{background:var(--on);border-color:var(--ac);transform:translateY(-2px)}
+.big{font-size:54px;font-weight:700;text-align:center;line-height:1.1}.sub{text-align:center;color:var(--mut)}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--bd);margin:12px 0}
+.bar i{position:absolute;top:-4px;width:4px;height:20px;border-radius:2px;background:var(--ac);left:50%}
+.bar:after{content:"";position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--ac2);opacity:.4}
+.hid{display:none}.sg ul{margin:6px 0 0;padding-left:20px}.sg li{margin:6px 0}.sg a{color:var(--ac2)}p.h{color:var(--mut);font-size:13px;margin:6px 0 0}
+body{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;background-image:repeating-linear-gradient(transparent 0 35px,color-mix(in srgb,var(--bd) 45%,transparent) 35px 36px)}
+h1{font-size:42px;font-weight:400;font-style:italic;letter-spacing:-.5px;color:var(--tx);line-height:1.1}
+h1 small{font-size:16px;font-style:normal;margin-top:4px;color:var(--mut)}
+h2{font-size:19px;font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;color:var(--ac);border-bottom:1px solid var(--bd);padding-bottom:5px;margin-bottom:10px}
+nav{gap:24px;border-bottom:1px solid var(--bd);margin:14px 0 18px}
+nav button{flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:6px 0;margin-bottom:-1px;font:inherit;font-size:18px;color:var(--mut)}
+nav button.on{background:none;color:var(--tx);border-bottom-color:var(--ac)}
+.card{border-radius:3px}
+.btn{border-radius:3px;font-family:inherit;font-size:16px;padding:8px 16px}
+select,input{border-radius:3px;font-family:inherit}
+label{font-style:italic}
+.ch{border-radius:3px;min-width:48px}
+.ch b{font-weight:400;font-size:20px}
+.ch span{font-style:italic}
+.ch.on{transform:none;box-shadow:inset 0 -3px 0 var(--ac)}
+.big{font-weight:400}
+p.h{font-style:italic}
+</style></head><body><main>
+<h1>Carnat It<small>Carnatic swaras, written out in Western notes</small></h1>
+<nav id="nav"></nav>
+<div class="card"><div class="row">
+<label>Ragam<select id="raga"></select></label>
+<label>Sa (tonic)<select id="tonic"></select></label></div></div>
+
+<section id="p-tuner">
+<div class="card"><h2>Ragam in Western notes</h2>
+<div class="sub" id="rinfo" style="text-align:left"></div>
+<b style="font-size:13px">Arohanam</b><div class="chips" id="aro"></div>
+<b style="font-size:13px">Avarohanam</b><div class="chips" id="ava"></div>
+<div class="row"><button class="btn" id="playR">Play</button><button class="btn alt" id="stopR">Stop</button><button class="btn alt" id="drone">Drone: off</button></div></div>
+<div class="card"><h2>Listening tuner</h2>
+<div class="big" id="tn">–</div><div class="sub" id="ts">Tap start and sing or play</div>
+<div class="bar"><i id="nd"></i></div>
+<div class="row"><button class="btn" id="mic">Start mic</button></div><p class="h" id="mst"></p></div>
+</section>
+
+<section id="p-var" class="hid">
+<div class="card"><h2>Varisais</h2>
+<label>Pattern<select id="pat"></select></label>
+<label style="margin-top:8px">Custom (swaras separated by spaces; S' = upper octave, N. = lower, comma = hold a beat)<input id="cus" placeholder="S R G M P D N S'"></label>
+<label style="margin-top:8px">Speed<select id="spd"><option value="1">1st speed: 1 note per beat</option><option value="2">2nd speed: 2 notes per beat</option><option value="4">3rd speed: 4 notes per beat</option></select></label>
+<div class="chips" id="vp"></div>
+<div class="row"><button class="btn" id="playV">Play</button><button class="btn alt" id="stopV">Stop</button></div>
+<p class="h">Sarali 1–14 and Janta 1–12 follow the notation you shared (courtesy Rani at karnatik.com and Chitraveena Ravi Kiran’s book), and a comma holds the previous note for another beat. The “Practice” patterns are my own, and all of them play in whichever ragam you pick. Check them against your guru’s versions and use the custom box for exact ones.</p></div>
+</section>
+
+<section id="p-set" class="hid">
+<div class="card"><h2>Preferences</h2><div class="row">
+<label>A4 reference (Hz)<input id="a4" type="number" min="400" max="480"></label>
+<label>Tempo (notes per minute)<input id="bpm" type="number" min="30" max="240"></label></div>
+<div class="row" style="margin-top:10px">
+<label>Note names<select id="fl"><option value="0">Sharps (C♯)</option><option value="1">Flats (D♭)</option></select></label>
+<label>Theme<select id="th"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></div>
+</section>
+<div class="card sg"><h2>Example songs: <span id="sgn"></span></h2><ul id="sgl"></ul><p class="h">Links open a YouTube search for the song, so you can pick the version you like. Song and ragam pairings are from memory, so double-check them with your guru.</p></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const OFF={S:0,R1:1,R2:2,R3:3,G1:2,G2:3,G3:4,M1:5,M2:6,P:7,D1:8,D2:9,D3:10,N1:9,N2:10,N3:11};
+const DEF={S:'S',R:'R2',G:'G3',M:'M1',P:'P',D:'D2',N:'N3'};
+const RAGAS={"Kathanakuthuhalam":"S R2 M1 D2 N3 G3 P S'|S' N3 D2 P M1 G3 R2 S","Chakravakam":"S R1 G3 M1 P D2 N2 S'","Vakulabharanam":"S R1 G3 M1 P D1 N2 S'","Natakapriya":"S R1 G2 M1 P D2 N2 S'","Keeravani":"S R2 G2 M1 P D1 N3 S'","Gourimanohari":"S R2 G2 M1 P D2 N3 S'","Charukesi":"S R2 G3 M1 P D1 N2 S'","Pantuvarali":"S R1 G3 M2 P D1 N3 S'","Shanmukhapriya":"S R2 G2 M2 P D1 N2 S'","Simhendramadhyamam":"S R2 G2 M2 P D1 N3 S'","Hemavati":"S R2 G2 M2 P D2 N2 S'","Dharmavati":"S R2 G2 M2 P D2 N3 S'","Vachaspati":"S R2 G3 M2 P D2 N2 S'","Rasikapriya":"S R3 G3 M2 P D3 N3 S'","Bilahari":"S R2 G3 P D2 S'|S' N3 D2 P M1 G3 R2 S","Madhyamavati":"S R2 M1 P N2 S'","Sriranjani":"S R2 G2 M1 D2 N2 S'","Abheri":"S G2 M1 P N2 S'|S' N2 D2 P M1 G2 R2 S","Bhoopalam":"S R1 G2 P D1 S'","Malahari":"S R1 M1 P D1 S'|S' D1 P M1 G3 R1 S","Kambhoji":"S R2 G3 M1 P D2 S'|S' N2 D2 P M1 G3 R2 S","Arabhi":"S R2 M1 P D2 S'|S' N3 D2 P M1 G3 R2 S","Devagandhari":"S R2 M1 P D2 S'|S' N2 D2 P M1 G2 R2 S","Revati":"S R1 M1 P N2 S'","Hindolam":"S G2 M1 D1 N2 S'","Suddha Saveri":"S R2 M1 P D2 S'","Saveri":"S R1 M1 P D1 S'|S' N2 D1 P M1 G3 R1 S","Shuddha Dhanyasi":"S G2 M1 P N2 S'","Mayamalavagowla":"S R1 G3 M1 P D1 N3 S'","Shankarabharanam":"S R2 G3 M1 P D2 N3 S'","Kalyani":"S R2 G3 M2 P D2 N3 S'","Kharaharapriya":"S R2 G2 M1 P D2 N2 S'","Hanumatodi":"S R1 G2 M1 P D1 N2 S'","Harikambhoji":"S R2 G3 M1 P D2 N2 S'","Natabhairavi":"S R2 G2 M1 P D1 N2 S'","Mohanam":"S R2 G3 P D2 S'","Hamsadhwani":"S R2 G3 P N3 S'","Abhogi":"S R2 G2 M1 D2 S'"};
+const SC="S R G M P D N S'".split(' '),RV=SC.slice().reverse();
+const gen=o=>{const m=Math.max(...o),f=s=>{const a=[];for(let i=0;i+m<s.length;i++)o.forEach(k=>a.push(s[i+k]));return a};return f(SC).concat(f(RV)).join(' ')};
+const jan=s=>s.flatMap(x=>[x,x]);
+const TPL={"Sliding twos":[0,1],"Sliding threes":[0,1,2],"Sliding fours":[0,1,2,3],"Sliding fives":[0,1,2,3,4],"Step back":[0,1,0],"Return pairs":[0,1,0,1],"Skip a note":[0,2],"Skip and return":[0,2,1],"Skip and climb":[0,2,1,3],"Fourths":[0,3],"Zigzag climb":[0,2,1,3,2,4],"Pivot":[0,1,2,1],"Arch":[0,1,2,3,2,1],"Hold and run":[0,0,0,1,2,3]};
+const SAR=[["plain scale","S R G M P D N S' S' N D P M G R S"],["focus on R and N","S R S R S R G M S R G M P D N S' S' N S' N S' N D P S' N D P M G R S"],["focus on G and D","S R G S R G S R S R G M P D N S' S' N D S' N D S' N S' N D P M G R S"],["focus on M and P","S R G M S R G M S R G M P D N S' S' N D P S' N D P S' N D P M G R S"],["P and M held, R and N","S R G M P , S R S R G M P D N S' S' N D P M , S' N S' N D P M G R S"],["focus on G and D","S R G M P D S R S R G M P D N S' S' N D P M G S' N S' N D P M G R S"],["N and R held","S R G M P D N , S R G M P D N S' S' N D P M G R , S' N D P M G R S"],["zigzag pmgr and mpdn","S R G M P M G R S R G M P D N S' S' N D P M P D N S' N D P M G R S"],["zigzag pmdp and mpgm","S R G M P M D P S R G M P D N S' S' N D P M P G M S' N D P M G R S"],["hold P, rest on G","S R G M P , G M P , , , P , , , G M P D N D P M G M P G M G R S"],["holds at S, N, D, P","S' , N D N , D P D , P M P , P , G M P D N D P M G M P G M G R S"],["preview of janta","S' S' N D N N D P D D P M P , P , G M P D N D P M G M P G M G R S"],["zigzag patterns","S R G R G , G M P M P , D P D , M P D P D N D P M P D P M G R S"],["holds at P and S, jantas D M","S R G M P , P , D D P , M M P , D N S' , S' N D P S' N D P M G R S"]];
+const L=['S','R','G','M','P','D','N',"S'"];
+const jl=t=>{const o=[];[[0,1],[1,1],[2,1],[3,1],[4,1],[7,-1],[6,-1],[5,-1],[4,-1],[3,-1]].forEach(([s,d])=>{const a=[0,1,2,3].map(k=>L[s+d*k]);if(t)t.forEach(i=>o.push(i<0?',':a[i]));[0,0,1,1,2,2,3,3].forEach(i=>o.push(a[i]))});return o.join(' ')};
+const JT=[["zigzag",[0,0,1,1,2,2,1,1]],["single notes (ssr-ssr-sr)",[0,0,1,0,0,1,0,1]],["single notes (ssrrg-srg)",[0,0,1,1,2,0,1,2]],["held notes (ss, rr, gg)",[0,0,-1,1,1,-1,2,2]],["held notes, variation",[0,-1,0,1,-1,1,2,2]],["triple janta",[0,0,0,1,1,1,2,2]],["holds on 1st and 3rd",[0,-1,1,2,-1,0,1,2]],["holds on 2nd and 3rd",[0,1,-1,2,-1,0,1,2]],["holds on 1st and 2nd",[0,-1,1,-1,2,0,1,2]],["dhatu-style jumps",[0,0,3,3,2,2,1,1]]];
+const PATS=Object.fromEntries([...SAR.map((s,i)=>["Sarali "+(i+1)+": "+s[0],s[1]]),["Janta 1: doubled scale","S S R R G G M M P P D D N N S' S' S' S' N N D D P P M M G G R R S S"],["Janta 2: emphasis on each note",jl()],...JT.map((t,i)=>["Janta "+(i+3)+": "+t[0],jl(t[1])]),...Object.entries(TPL).map(([k,o])=>["Practice: "+k,gen(o)]),["Upper octave 1","S' R' G' M' P' M' G' R' S'"],["Upper octave 2","S' R' S' R' G' R' G' M' G' M' P' M' P'"],["Lower octave 1","S N. D. P. D. N. S"],["Lower octave 2","P. D. N. S R G M P M G R S N. D. P."]]);
+const T='Tyagaraja',D='Muthuswami Dikshitar';
+const SONGS={"Kathanakuthuhalam":[["Raghuvamsha Sudha","Patnam Subramania Iyer"],["Mangala Varadayaki","G. N. Balasubramaniam"],["Giripriyam","Muthiah Bhagavatar"],["Kathanakuthuhala Ragapriye","Venkatarama Iyer"]],"Mayamalavagowla":[["Tulasi Dalamulache",T],["Meru Samana",T],["Sri Nathadi Guruguho",D]],"Shankarabharanam":[["Swara Raga Sudha",T],["Edutanilichite",T],["Sarasa Sama Dana",T]],"Kalyani":[["Nidhi Chala Sukhama",T],["Etavunara",T],["Kamalambam Bhajare",D]],"Kharaharapriya":[["Pakkala Nilabadi",T],["Chakkani Raja Margamu",T],["Rama Nee Samanamevaru",T]],"Hanumatodi":[["Koluvamaregada",T],["Kaddanuvariki",T],["Dasarathi Nee Runamu",T]],"Harikambhoji":[["Rama Nannu Brovara",T]],"Mohanam":[["Nannu Palimpa",T],["Mohana Rama",T]],"Hamsadhwani":[["Vatapi Ganapatim",D],["Raghunayaka",T],["Gajavadana Beduve","Purandaradasa"]],"Abhogi":[["Evari Bodhana",T]],"Madhyamavati":[["Rama Katha Sudha",T],["Palinchu Kamakshi","Syama Sastri"]],"Bilahari":[["Dorakuna Ituvanti Seva",T]],"Arabhi":[["Sadhinchene",T]],"Saveri":[["Sarojadala Netri","Syama Sastri"]],"Kambhoji":[["O Rangasayee",T],["Evari Mata",T],["Sri Subrahmanyaya Namaste",D]],"Hindolam":[["Samajavaragamana",T]],"Charukesi":[["Adamodi Galade",T]],"Keeravani":[["Kaligiyunte Gada",T]],"Gourimanohari":[["Guruleka Etuvanti",T]],"Malahari":[["Sri Gananatha Sindura","Pillari geetham"],["Kundagowra","Pillari geetham"]],"Devagandhari":[["Ksheera Sagara Shayana",T]]};
+const SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],FL=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+const D0={tonic:0,a4:440,flats:0,bpm:100,theme:'auto',raga:'Shankarabharanam',pat:Object.keys(PATS)[0]};
+let st={...D0};try{Object.assign(st,JSON.parse(localStorage.getItem('carnat')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('carnat',JSON.stringify(st))}catch(e){}};
+const names=()=>st.flats?FL:SH;
+let MAP={};
+function buildMap(){MAP={};RAGAS[st.raga].replace('|',' ').split(' ').forEach(t=>{const m=t.match(/^([A-Z])(\d?)/);MAP[m[1]]=m[1]+m[2]})}
+function res(t){const m=t.match(/^([SRGMPDN])(\d?)(['.]?)$/);if(!m)return null;const[,l,n,o]=m;const code=n?l+n:(MAP[l]||DEF[l]);if(!(code in OFF))return null;
+return{semi:OFF[code]+(o=="'"?12:o=='.'?-12:0),label:l+(o=="'"?'\u0307':o=='.'?'\u0323':'')+code.slice(1)}}
+function note(s){const n=60+st.tonic+s;return names()[((n%12)+12)%12]+'<small>'+(Math.floor(n/12)-1)+'</small>'}
+const parse=str=>str.trim().split(/\s+/).map(t=>t==','?{hold:1}:res(t)).filter(Boolean);
+const chips=(id,r)=>{$('#'+id).innerHTML=r.map(x=>x.hold?'<div class="ch"><b>–</b><span>&nbsp;</span></div>':`<div class="ch"><b>${x.label}</b><span>${note(x.semi)}</span></div>`).join('')};
+const hl=(id,i)=>document.querySelectorAll('#'+id+' .ch').forEach((e,k)=>e.classList.toggle('on',k==i));
+let aroR=[],avaR=[],varR=[];
+function render(){buildMap();
+$('#raga').innerHTML=Object.keys(RAGAS).sort().map(r=>`<option${r==st.raga?' selected':''}>${r}</option>`).join('');
+$('#tonic').innerHTML=names().map((n,i)=>`<option value="${i}"${i==st.tonic?' selected':''}>${n}</option>`).join('');
+$('#pat').innerHTML=Object.keys(PATS).map(r=>`<option${r==st.pat?' selected':''}>${r}</option>`).join('');
+const rg=RAGAS[st.raga].split('|');aroR=parse(rg[0]);avaR=rg[1]?parse(rg[1]):aroR.slice().reverse();chips('aro',aroR);chips('ava',avaR);
+$('#rinfo').textContent='Sa = '+names()[st.tonic]+'. '+aroR.length-1+' swaras per octave.';
+$('#rinfo').textContent='Sa = '+names()[st.tonic]+', '+(aroR.length-1)+' swaras per octave';
+const c=$('#cus').value.trim();varR=parse(c||PATS[st.pat]||PATS[Object.keys(PATS)[0]]);chips('vp',varR);
+$('#a4').value=st.a4;$('#spd').value=st.spd||1;$('#bpm').value=st.bpm;$('#fl').value=st.flats;$('#th').value=st.theme;
+const r=document.documentElement;st.theme=='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',st.theme);
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q),ln=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+$('#sgn').textContent=st.raga;
+$('#sgl').innerHTML=(SONGS[st.raga]||[]).map(s=>`<li>${ln(yt(s[0]+' '+st.raga+' carnatic'),s[0])} <span style="color:var(--mut)">· ${s[1]}</span></li>`).join('')+`<li>${ln(yt(st.raga+' ragam carnatic songs'),'More '+st.raga+' songs on YouTube ↗')}</li>`}
+// audio
+let ctx,master,run=0,droneN=null;
+function ac(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}if(ctx.state=='suspended')ctx.resume();return ctx}
+const freq=s=>st.a4*Math.pow(2,(60+st.tonic+s-69)/12);
+function tone(f,t,d,v,type,out){const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.25,t+.02);if(d)g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out||master);o.start(t);if(d)o.stop(t+d+.05);return o}
+function stopAll(){run++;if(master){master.disconnect();master=ctx.createGain();master.connect(ctx.destination)}droneN=null;$('#drone').textContent='Drone: off';[['aro'],['ava'],['vp']].forEach(x=>hl(x[0],-1))}
+function play(it,cb,m){stopAll();const c=ac(),my=run,d=60/st.bpm/(m||1);it.forEach((x,i)=>{if(!x.hold){let n=1;while(it[i+n]&&it[i+n].hold)n++;tone(freq(x.semi),c.currentTime+i*d+.05,d*n*.95)}setTimeout(()=>{if(run==my)cb(i)},i*d*1000)});setTimeout(()=>{if(run==my)cb(-1)},it.length*d*1000)}
+$('#playR').onclick=()=>{const n=aroR.length;play(aroR.concat(avaR),i=>{hl('aro',i>=0&&i<n?i:-1);hl('ava',i>=n?i-n:-1)})};
+$('#playV').onclick=()=>play(varR,i=>hl('vp',i),+st.spd||1);
+$('#stopR').onclick=$('#stopV').onclick=()=>{if(ctx)stopAll()};
+$('#drone').onclick=()=>{ac();if(droneN){stopAll();return}stopAll();droneN=1;$('#drone').textContent='Drone: on';[[-12,.12],[-5,.08],[0,.06]].forEach(([s,v])=>tone(freq(s),ctx.currentTime,0,v,'sawtooth'))};
+// mic tuner
+let stream=null,micOn=false;
+function detect(b,sr){let c0=0;for(const v of b)c0+=v*v;if(Math.sqrt(c0/b.length)<.01)return 0;
+const cor=l=>{let s=0;for(let i=0;i<b.length-l;i++)s+=b[i]*b[i+l];return s};
+const mn=Math.floor(sr/1000),mx=Math.floor(sr/70);let d=0;while(d<mx&&cor(d)>.3*c0)d++;
+let bl=0,bv=0;for(let l=Math.max(d,mn);l<mx;l++){const v=cor(l);if(v>bv){bv=v;bl=l}}return bv>.5*c0?sr/bl:0}
+function show(f){if(!f)return;const m=69+12*Math.log2(f/st.a4),r=Math.round(m),cents=(m-r)*100;
+const rel=(((r-60-st.tonic)%12)+12)%12;let sw='';for(const k in OFF)if(OFF[k]==rel&&(Object.values(MAP).includes(k)||k=='S'||k=='P')){sw=k;break}
+if(!sw)sw=Object.keys(OFF).find(k=>OFF[k]==rel);
+$('#tn').textContent=names()[((r%12)+12)%12];$('#ts').textContent=sw+' · '+Math.round(f)+' Hz · '+(cents>=0?'+':'')+Math.round(cents)+'¢';
+$('#nd').style.left=(50+Math.max(-50,Math.min(50,cents))*.96)+'%'}
+$('#mic').onclick=async()=>{if(micOn){micOn=false;stream&&stream.getTracks().forEach(t=>t.stop());$('#mic').textContent='Start mic';return}
+try{stream=await navigator.mediaDevices.getUserMedia({audio:true});const c=ac(),an=c.createAnalyser();an.fftSize=2048;c.createMediaStreamSource(stream).connect(an);
+const buf=new Float32Array(2048);micOn=true;$('#mic').textContent='Stop mic';$('#mst').textContent='';
+(function loop(){if(!micOn)return;an.getFloatTimeDomainData(buf);show(detect(buf,c.sampleRate));requestAnimationFrame(loop)})()}
+catch(e){$('#mst').textContent='Microphone not available here. Open the page in its own tab and allow access.'}};
+// nav + events
+const pages=[['tuner','Tuner','p-tuner'],['var','Varisais','p-var'],['set','Settings','p-set']];
+function go(i){pages.forEach((p,k)=>{$('#'+p[2]).classList.toggle('hid',k!=i);$('#nav').children[k].classList.toggle('on',k==i)})}
+$('#nav').innerHTML=pages.map(p=>`<button>${p[1]}</button>`).join('');
+[...$('#nav').children].forEach((b,i)=>b.onclick=()=>go(i));go(0);
+$('#raga').onchange=e=>{st.raga=e.target.value;save();render()};
+$('#tonic').onchange=e=>{st.tonic=+e.target.value;save();render()};
+$('#pat').onchange=e=>{st.pat=e.target.value;$('#cus').value='';save();render()};
+$('#cus').oninput=render;
+$('#spd').onchange=e=>{st.spd=+e.target.value;save()};
+$('#a4').onchange=e=>{st.a4=+e.target.value||440;save()};
+$('#bpm').onchange=e=>{st.bpm=Math.max(30,Math.min(240,+e.target.value||100));save()};
+$('#fl').onchange=e=>{st.flats=+e.target.value;save();render()};
+$('#th').onchange=e=>{st.theme=e.target.value;save();render()};
+render();
+</script></body></html>
